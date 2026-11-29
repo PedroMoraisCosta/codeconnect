@@ -19,7 +19,11 @@
 		"email": "Request information by email",
 		"whatsapp": "Chat with us on WhatsApp",
 		"call_cost_pt": "(cost of a call to an international mobile number)",
-		"call_cost_international": "(cost of a call to an international mobile number)"
+		"call_cost_international": "(cost of a call to an international mobile number)",
+		"shortcuts": {
+			"placas": "Our Display Stands",
+			"cartoes": "Our Cards"
+		}
 	},
 	"cartoes": {
 		"card_range": "Our Cards",

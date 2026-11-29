@@ -125,6 +125,12 @@ function buildArchitecture (callback) {
           const el = document.getElementById('empresa-placeholder')
           if (el) el.innerHTML = data
         })
+        .then(() => fetch(`${basePath}/shortcuts/shortcuts.html`))
+        .then(res => res.text())
+        .then(data => {
+          const el = document.getElementById('shortcuts-placeholder')
+          if (el) el.innerHTML = data
+        })
         .catch(err => console.error('Erro ao carregar seções', err))
     )
   }

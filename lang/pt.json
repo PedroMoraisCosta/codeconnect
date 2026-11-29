@@ -19,7 +19,11 @@
 		"email": "Solicitar informações por email",
 		"whatsapp": "Fale connosco no whatsapp",
 		"call_cost_pt": "(custo de uma chamada para número móvel nacional)",
-		"call_cost_international": "(custo de uma chamada para número móvel internacional)"
+		"call_cost_international": "(custo de uma chamada para número móvel internacional)",
+		"shortcuts": {
+			"placas": "As nossas Placas",
+			"cartoes": "Os nossos Cartões"
+		}
 	},
 	"cartoes": {
 		"card_range": "Gama de Cartões",
