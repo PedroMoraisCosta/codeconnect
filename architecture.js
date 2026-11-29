@@ -19,7 +19,7 @@ const PLACEHOLDERS = {
   'cartoes-placeholder': 'cartoes/cartoes.html',
   'placas-placeholder': 'placas/placas.html',
   'placas-modelo-placeholder': 'placas/placas-model.html',
-  'menuonline-section-placeholder': 'menuonline/menuonline-section.html',
+  'menuonline-section-placeholder': 'menuonspot/menuonline-section.html',
   'empresa-placeholder': 'empresa/empresa.html',
   'shortcuts-placeholder': 'shortcuts/shortcuts.html'
 }
