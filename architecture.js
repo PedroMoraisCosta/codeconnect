@@ -19,6 +19,7 @@ const PLACEHOLDERS = {
   'cartoes-placeholder': 'cartoes/cartoes.html',
   'placas-placeholder': 'placas/placas.html',
   'placas-modelo-placeholder': 'placas/placas-model.html',
+  'menuonline-section-placeholder': 'menuonline/menuonline-section.html',
   'empresa-placeholder': 'empresa/empresa.html',
   'shortcuts-placeholder': 'shortcuts/shortcuts.html'
 }
@@ -32,6 +33,9 @@ const HOLDERS = {
   '.title-holder': 'placas/title.html'
 }
 
+// vídeo por defeito de video/video.html; um placeholder pode trocá-lo com data-video-id
+const DEFAULT_VIDEO_ID = 'uMT9iAI9ZDc'
+
 const cache = {}
 const fetchHtml = path =>
   (cache[path] ??= fetch(BASE + path).then(res => {
@@ -42,7 +46,9 @@ const fetchHtml = path =>
 // Injeta `path` em todos os elementos que correspondem a `selector`
 const inject = (selector, path) =>
   fetchHtml(path)
-    .then(html => document.querySelectorAll(selector).forEach(el => (el.innerHTML = html)))
+    .then(html => document.querySelectorAll(selector).forEach(el => {
+        el.innerHTML = el.dataset.videoId ? html.replaceAll(DEFAULT_VIDEO_ID, el.dataset.videoId) : html
+      }))
     .catch(err => console.error('Erro ao carregar', path, err))
 
 async function buildArchitecture (callback) {

@@ -8,6 +8,7 @@
 		"signs": "Gama Placas",
 		"price": "Preços",
 		"customers": "Confiança & Parcerias",
+		"menus_online": "MenuOnSpot",
 		"functioning": "Como Funciona",
 		"premium": "Premium",
 		"connect_hub": "Connect Hub",
@@ -22,8 +23,30 @@
 		"call_cost_international": "(custo de uma chamada para número móvel internacional)",
 		"shortcuts": {
 			"placas": "As nossas Placas",
-			"cartoes": "Os nossos Cartões"
+			"cartoes": "Os nossos Cartões",
+			"menuonline": "MenuOnSpot"
 		}
+	},
+	"menuonline": {
+		"title": "MenuOnSpot",
+		"subtitle": "Os menus em papel gastam-se, desatualizam-se e não estão disponíveis em múltiplos idiomas.",
+		"description": "O cliente lê o QR code e vê o menu no telemóvel com fotografias, preços, descrições. Sem necessidade de instalar aplicações.",
+		"feature_qr_title": "QR code na mesa",
+		"feature_qr_text": "Basta apontar a câmara do telemóvel. Turistas e clientes locais leem o mesmo QR code e veem o menu na sua língua. Sem aplicações, sem esperas.",
+		"feature_order_title": "Pedidos sem esperas",
+		"feature_order_text": "Os clientes escolhem o que comer e beber, personalizam com uma nota e enviam o pedido sem chamar o empregado. Menos tempo à espera, mais mesas atendidas.",
+		"feature_kitchen_title": "Pedido na cozinha em segundos",
+		"feature_kitchen_text": "A cozinha recebe cada pedido no ecrã, com aviso sonoro e as notas do cliente. Menos erros, mais rapidez no serviço.",
+		"feature_bill_title": "Pagar sem fazer sinais",
+		"feature_bill_text": "Chega de acenar ao empregado. O cliente pede a conta no telemóvel, indica o NIF e a forma de pagamento, e o restaurante fica logo a saber.",
+		"feature_review_title": "Opiniões que ajudam a crescer",
+		"feature_review_text": "Depois de pagar, o cliente deixa a sua opinião no telemóvel, enquanto a experiência ainda está fresca. Receba feedback honesto e descubra o que melhorar.",
+		"feature_dashboard_title": "Painel de gestão",
+		"feature_dashboard_text": "Veja o que vendeu, o ticket médio e os pratos mais pedidos. Altere o menu quando quiser, em tempo real.",
+		"demo_title": "Experimente já",
+		"demo_text": "Veja como o cliente consulta o menu e faz o pedido no telemóvel, e como o restaurante gere o menu e os pedidos em tempo real.",
+		"demo_client": "Demo Menu",
+		"demo_admin": "Demo Gestão"
 	},
 	"cartoes": {
 		"card_range": "Gama de Cartões",

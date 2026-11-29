@@ -6,6 +6,10 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://www.codeconnect.pt/menuonline/menuonline.html</loc>
+    <priority>0.80</priority>
+  </url>
    <url>
     <loc>https://www.codeconnect.pt/funcionamento/funcionamento.html</loc>
     <lastmod>2025-11-03</lastmod>

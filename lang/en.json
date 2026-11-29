@@ -8,6 +8,7 @@
 		"signs": "Display Stand",
 		"price": "Prices",
 		"customers": "Clients & Partnerships",
+		"menus_online": "MenuOnSpot",
 		"functioning": "How It Works",
 		"premium": "Premium",
 		"connect_hub": "Connect Hub",
@@ -22,8 +23,30 @@
 		"call_cost_international": "(cost of a call to an international mobile number)",
 		"shortcuts": {
 			"placas": "Our Display Stands",
-			"cartoes": "Our Cards"
+			"cartoes": "Our Cards",
+			"menuonline": "MenuOnSpot"
 		}
+	},
+	"menuonline": {
+		"title": "MenuOnSpot",
+		"subtitle": "Paper menu wear out, get outdated and are not multilingual.",
+		"description": "Customers scan the QR code on the mobile and see your menu with photos, prices, and descriptions. Not need extra apps.",
+		"feature_qr_title": "QR code on the table",
+		"feature_qr_text": "Just point your phone camera. Tourists and local customers scan the same QR code and see the menu in their own language. No apps, no waiting.",
+		"feature_order_title": "Orders without waiting",
+		"feature_order_text": "Customers choose what to eat and drink, personalise it with a note and send the order without calling the waiter. Less waiting, more tables served.",
+		"feature_kitchen_title": "Order in the kitchen in seconds",
+		"feature_kitchen_text": "The kitchen receives every order on screen, with a sound alert and the customer's notes. Fewer mistakes, faster service.",
+		"feature_bill_title": "Pay without waving anyone down",
+		"feature_bill_text": "No more waving at the waiter. Customers ask for the bill on their phone, enter their tax number (NIF) and payment method, and the restaurant knows right away.",
+		"feature_review_title": "Feedback that helps you grow",
+		"feature_review_text": "After paying, customers leave their opinion on their phone while the experience is still fresh. Get honest feedback and find out what to improve.",
+		"feature_dashboard_title": "Management dashboard",
+		"feature_dashboard_text": "See what you sold, the average ticket and the most ordered dishes. Change the menu whenever you want, in real time.",
+		"demo_title": "Try it now",
+		"demo_text": "See how customers browse the menu and order on their phone, and how the restaurant manages the menu and orders in real time.",
+		"demo_client": "Menu Demo",
+		"demo_admin": "Management Demo"
 	},
 	"cartoes": {
 		"card_range": "Our Cards",

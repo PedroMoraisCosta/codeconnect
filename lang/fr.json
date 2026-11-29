@@ -8,6 +8,7 @@
 		"signs": "Panneaux",
 		"price": "Tarifs",
 		"customers": "Confiance & Partenariats",
+		"menus_online": "MenuOnSpot",
 		"functioning": "Comment ça Marche",
 		"premium": "Premium",
 		"connect_hub": "Connect Hub",
@@ -22,8 +23,30 @@
 		"call_cost_international": "(coût d'un appel vers un numéro mobile national)",
 		"shortcuts": {
 			"placas": "Nos Panneaux",
-			"cartoes": "Nos Cartes"
+			"cartoes": "Nos Cartes",
+			"menuonline": "MenuOnSpot"
 		}
+	},
+	"menuonline": {
+		"title": "MenuOnSpot",
+		"subtitle": "Le menu papier s'usent, se périment et ne sont pas multilingues.",
+		"description": "Le client scanne le QR code de la table et voit le menu sur son téléphone avec des photos, des prix et des descriptions. Pas besoin d'installer d'applications.",
+		"feature_qr_title": "QR code sur la table",
+		"feature_qr_text": "Il suffit de pointer la caméra du téléphone. Touristes et clients locaux scannent le même QR code et voient le menu dans leur langue. Sans application, sans attente.",
+		"feature_order_title": "Commandes sans attente",
+		"feature_order_text": "Les clients choisissent ce qu'ils veulent manger et boire, personnalisent avec une note et envoient la commande sans appeler le serveur. Moins d'attente, plus de tables servies.",
+		"feature_kitchen_title": "La commande en cuisine en quelques secondes",
+		"feature_kitchen_text": "La cuisine reçoit chaque commande à l'écran, avec une alerte sonore et les notes du client. Moins d'erreurs, un service plus rapide.",
+		"feature_bill_title": "Payer sans faire de signes",
+		"feature_bill_text": "Fini les signes au serveur. Le client demande l'addition sur son téléphone, indique son numéro fiscal (NIF) et son moyen de paiement, et le restaurant est aussitôt prévenu.",
+		"feature_review_title": "Des avis qui font grandir",
+		"feature_review_text": "Après avoir payé, le client laisse son avis sur son téléphone, alors que l'expérience est encore fraîche. Recevez des retours honnêtes et découvrez ce qu'il faut améliorer.",
+		"feature_dashboard_title": "Tableau de bord",
+		"feature_dashboard_text": "Voyez ce que vous avez vendu, le ticket moyen et les plats les plus commandés. Modifiez le menu quand vous voulez, en temps réel.",
+		"demo_title": "Essayez dès maintenant",
+		"demo_text": "Découvrez comment le client consulte le menu et commande sur son téléphone, et comment le restaurant gère le menu et les commandes en temps réel.",
+		"demo_client": "Démo Menu",
+		"demo_admin": "Démo Gestion"
 	},
 	"cartoes": {
 		"card_range": "Gamme de Cartes",
