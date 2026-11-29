@@ -1,3 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== Camada moderna (tokens + base) ===== */
+:root {
+  --cc-accent: #FFD700;
+  --cc-accent-strong: #F2C500;
+  --cc-bg-1: #1b1f4b;
+  --cc-bg-2: #0a0b1e;
+  --cc-surface: rgba(255, 255, 255, 0.06);
+  --cc-border: rgba(255, 255, 255, 0.12);
+  --cc-radius: 20px;
+  --cc-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --cc-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--cc-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--cc-bg-2);
+}
+
+/* Poppins nunca foi carregada; usa a fonte moderna em todo o lado */
+.namesText, .productdescriptionText, .groupText, .cta-button,
+.navbar-font, .title, .optionTitleText, blockquote.testimonial footer {
+  font-family: var(--cc-font) !important;
+}
+
+/* Fundo com profundidade em vez de gradiente plano */
+body .main-color-bottom {
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(255, 215, 0, 0.10), transparent 60%),
+    radial-gradient(800px 500px at 100% 10%, rgba(96, 110, 255, 0.25), transparent 60%),
+    linear-gradient(180deg, var(--cc-bg-1) 0%, var(--cc-bg-2) 100%);
+  background-attachment: fixed;
+}
+
+/* Cartões brancos (funcionamento, MenuOnSpot, preçário) */
+body .how-it-works,
+body .menu-online,
+body .pricing-box {
+  border-radius: var(--cc-radius);
+  box-shadow: var(--cc-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+body .how-it-works h2,
+body .menu-online h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body .step-title { font-weight: 600; letter-spacing: -0.01em; }
+
+body .number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  background: var(--cc-accent);
+  font-size: 20px;
+}
+
+body .steps .step { border-bottom-color: rgba(0, 0, 0, 0.06); }
+body .steps .step:first-child { border-top: none; }
+body .text-description { text-align: left; color: #555; line-height: 1.65; }
+
+/* Cartão de destaque (preços/placas) */
+body .feature-card {
+  border-radius: var(--cc-radius);
+  border: 1px solid var(--cc-border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  backdrop-filter: blur(10px);
+  box-shadow: var(--cc-shadow);
+}
+body .feature-card-header { font-weight: 700; letter-spacing: -0.01em; padding: 6px 0; }
+
+/* Testemunhos */
+body blockquote.testimonial {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--cc-shadow);
+  font-family: var(--cc-font);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+body blockquote.testimonial:hover { transform: translateY(-4px); border-color: rgba(255, 215, 0, 0.5); }
+body blockquote.testimonial p { font-style: normal; font-weight: 400; text-align: left; line-height: 1.6; }
+
+/* Hovers menos exagerados (era scale 1.1) */
+.text.aos-init.aos-animate:hover,
+.imagesize.aos-init.aos-animate:hover,
+.imageextended.aos-init.aos-animate:hover,
+.imagesizecartoesempresas.aos-init.aos-animate:hover {
+  transform: scale(1.04);
+}
+
+.imagesize, .imageextended, .imagesizecartoesempresas { filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35)); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
 html, body {
   margin: 0 !important;
   padding: 0 !important;
@@ -37,7 +146,7 @@ html, body {
 }
 
 .text.aos-init.aos-animate:hover {
-    transform: scale(1.1);
+    transform: scale(1.04);
     transition: 0.3s ease;
   }
 
@@ -62,7 +171,7 @@ html, body {
         transform: scale(1);
     }
     50% {
-        transform: scale(1.3);
+        transform: scale(1.08);
     }
     100% {
         transform: scale(1);
@@ -116,15 +225,15 @@ html, body {
     margin-top: 15px;
 }
 .imagesize.aos-init.aos-animate:hover {
-    transform: scale(1.1);
+    transform: scale(1.04);
     transition: 0.3s ease;
 }
 .imageextended.aos-init.aos-animate:hover {
-    transform: scale(1.1);
+    transform: scale(1.04);
     transition: 0.3s ease;
 }
 .imagesizecartoesempresas.aos-init.aos-animate:hover {
-    transform: scale(1.1);
+    transform: scale(1.04);
     transition: 0.3s ease;
 }
 

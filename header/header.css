@@ -1,15 +1,35 @@
-/* NavBar Change color on scroll*/
-  .navbar{
-    transition: all 0.5s;
-    opacity: 0.9;
-    background-color:rgba(0, 0, 0, 20%);
-  }
-
-.navbar-scrolled{
-  background-color: #FFD700;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-
+/* NavBar moderna: vidro fosco, muda para amarelo ao fazer scroll */
+.navbar {
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+  opacity: 1;
+  background-color: rgba(10, 11, 30, 0.45);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+.navbar .nav-link {
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  border-radius: 999px;
+  padding: 6px 14px !important;
+  transition: background-color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-scrolled {
+  background-color: rgba(255, 215, 0, 0.95) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+.navbar-scrolled .nav-link:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
 
 .navbar-font{
   font-family: 'Poppins', sans-serif;
