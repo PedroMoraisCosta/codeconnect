@@ -1,298 +1,82 @@
-function buildArchitecture (callback) {
-  const depth = window.location.pathname.split('/').filter(Boolean).length - 1
-  const basePath = depth > 0 ? '../'.repeat(depth) : '.'
+// Base URL da raiz do site, deduzida da localização deste script.
+const BASE = new URL('.', document.currentScript.src).href
 
-  const tasks = []
+// id do placeholder -> ficheiro a injetar
+const PLACEHOLDERS = {
+  'header-placeholder': 'header/header.html',
+  'index-section-placeholder': 'index/index-section.html',
+  'clientes-section-placeholder': 'clientes/clientes-section.html',
+  'funcionamento-section-placeholder': 'funcionamento/funcionamento-section.html',
+  'precario-placas-section-placeholder': 'precario/precario-placas-section.html',
+  'precario-cartoes-section-placeholder': 'precario/precario-cartoes-section.html',
+  'top-logo-placeholder': 'top-logo/top-logo.html',
+  'stars-placeholder': 'stars/stars.html',
+  'google-placeholder': 'google-review/google.html',
+  'whatsapp-placeholder': 'whatsapp/whatsapp.html',
+  'email-placeholder': 'email/email.html',
+  'contacts-placeholder': 'dashboards/contacts.html',
+  'video-placeholder': 'video/video.html',
+  'cartoes-placeholder': 'cartoes/cartoes.html',
+  'placas-placeholder': 'placas/placas.html',
+  'placas-modelo-placeholder': 'placas/placas-model.html',
+  'empresa-placeholder': 'empresa/empresa.html',
+  'shortcuts-placeholder': 'shortcuts/shortcuts.html'
+}
 
-  // Header
-  tasks.push(
-    fetch(`${basePath}/header/header.html`)
-      .then(res => res.text())
-      .then(data => {
-        const headerEl = document.getElementById('header-placeholder')
-        if (headerEl) headerEl.innerHTML = data
-      })
-      .catch(err => console.error('Erro ao carregar header.html', err))
-  )
+// classe do holder (criado por placas.html) -> SVG a injetar
+const HOLDERS = {
+  '.circle-holder': 'placas/circle.html',
+  '.hands-holder': 'placas/hands.html',
+  '.star-holder': 'placas/estrelas.html',
+  '.logo-holder': 'placas/logo.html',
+  '.title-holder': 'placas/title.html'
+}
 
-  // Index section
-  const indexSectionEl = document.getElementById('index-section-placeholder')
-  if (indexSectionEl) {
-    tasks.push(
-      fetch(`${basePath}/index/index-section.html`)
-        .then(res => res.text())
-        .then(data => {
-          indexSectionEl.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/top-logo/top-logo.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('top-logo-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/stars/stars.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('stars-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/google-review/google.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('google-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/whatsapp/whatsapp.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('whatsapp-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/email/email.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('email-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/dashboards/contacts.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('contacts-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/video/video.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('video-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/cartoes/cartoes.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('cartoes-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/placas/placas.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('placas-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch('placas/circle.html'))
-        .then(res => res.text())
-        .then(svg => {
-          document
-            .querySelectorAll('.circle-holder')
-            .forEach(el => (el.innerHTML = svg))
-        })
-        .then(() => fetch('placas/hands.html'))
-        .then(res => res.text())
-        .then(svg => {
-          document
-            .querySelectorAll('.hands-holder')
-            .forEach(el => (el.innerHTML = svg))
-        })
-        .then(() => fetch('placas/estrelas.html'))
-        .then(res => res.text())
-        .then(svg => {
-          document
-            .querySelectorAll('.star-holder')
-            .forEach(el => (el.innerHTML = svg))
-        })
-        .then(() => fetch('placas/logo.html'))
-        .then(res => res.text())
-        .then(svg => {
-          document
-            .querySelectorAll('.logo-holder')
-            .forEach(el => (el.innerHTML = svg))
-        })
-        .then(() => fetch('placas/title.html'))
-        .then(res => res.text())
-        .then(svg => {
-          document
-            .querySelectorAll('.title-holder')
-            .forEach(el => (el.innerHTML = svg))
-        })
-        .then(() => fetch(`${basePath}/placas/placas-model.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('placas-modelo-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/empresa/empresa.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('empresa-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/shortcuts/shortcuts.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('shortcuts-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .catch(err => console.error('Erro ao carregar seções', err))
-    )
+const cache = {}
+const fetchHtml = path =>
+  (cache[path] ??= fetch(BASE + path).then(res => {
+    if (!res.ok) throw new Error(`${res.status} ${path}`)
+    return res.text()
+  }))
+
+// Injeta `path` em todos os elementos que correspondem a `selector`
+const inject = (selector, path) =>
+  fetchHtml(path)
+    .then(html => document.querySelectorAll(selector).forEach(el => (el.innerHTML = html)))
+    .catch(err => console.error('Erro ao carregar', path, err))
+
+async function buildArchitecture (callback) {
+  // Cada ronda carrega em paralelo os placeholders presentes no DOM; as secções
+  // injetadas podem trazer novos placeholders, que são tratados na ronda seguinte.
+  const done = new Set()
+  while (true) {
+    const pending = Object.keys(PLACEHOLDERS).filter(id => !done.has(id) && document.getElementById(id))
+    if (!pending.length) break
+    pending.forEach(id => done.add(id))
+    await Promise.all(pending.map(id => inject('#' + id, PLACEHOLDERS[id])))
   }
 
-  // Clientes section
-  const clientsSectionEl = document.getElementById(
-    'clientes-section-placeholder'
-  )
-  if (clientsSectionEl) {
-    tasks.push(
-      fetch('clientes-section.html')
-        .then(res => res.text())
-        .then(data => {
-          clientsSectionEl.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/top-logo/top-logo.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('top-logo-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .catch(err =>
-          console.error('Erro ao carregar clientes-section.html', err)
-        )
-    )
-  }
+  await Promise.all(Object.entries(HOLDERS).map(([sel, path]) => inject(sel, path)))
 
-  // Funcionamento
-  const funcionamentoSectionEl = document.getElementById(
-    'funcionamento-section-placeholder'
-  )
-  if (funcionamentoSectionEl) {
-    tasks.push(
-      fetch('funcionamento-section.html')
-        .then(res => res.text())
-        .then(data => {
-          funcionamentoSectionEl.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/top-logo/top-logo.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('top-logo-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/whatsapp/whatsapp.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('whatsapp-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/email/email.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('email-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .catch(err =>
-          console.error('Erro ao carregar funcionamento-section.html', err)
-        )
-    )
-  }
-
-  // Precario - Placas
-  const precarioPlacasSectionEl = document.getElementById(
-    'precario-placas-section-placeholder'
-  )
-  if (precarioPlacasSectionEl) {
-    tasks.push(
-      fetch('precario-placas-section.html')
-        .then(res => res.text())
-        .then(data => {
-          precarioPlacasSectionEl.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/top-logo/top-logo.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('top-logo-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/whatsapp/whatsapp.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('whatsapp-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/email/email.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('email-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .catch(err =>
-          console.error('Erro ao carregar precario-section.html', err)
-        )
-    )
-  }
-
-  // Precario - Cartoes
-  const precarioCartoesSectionEl = document.getElementById(
-    'precario-cartoes-section-placeholder'
-  )
-  if (precarioCartoesSectionEl) {
-    tasks.push(
-      fetch('precario-cartoes-section.html')
-        .then(res => res.text())
-        .then(data => {
-          precarioCartoesSectionEl.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/top-logo/top-logo.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('top-logo-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/whatsapp/whatsapp.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('whatsapp-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .then(() => fetch(`${basePath}/email/email.html`))
-        .then(res => res.text())
-        .then(data => {
-          const el = document.getElementById('email-placeholder')
-          if (el) el.innerHTML = data
-        })
-        .catch(err =>
-          console.error('Erro ao carregar precario-section.html', err)
-        )
-    )
-  }
-
-  // Espera todas as tarefas terminarem
-  Promise.all(tasks).then(() => {
-    // Scroll behavior
-    if (typeof window.setupScrollBehavior === 'function') {
-      window.setupScrollBehavior()
-    } else {
+  if (typeof window.setupScrollBehavior !== 'function') {
+    await new Promise(resolve => {
       const s = document.createElement('script')
-      s.src = `${basePath}/scriptscroll.js`
-      s.onload = () => {
-        if (typeof window.setupScrollBehavior === 'function')
-          window.setupScrollBehavior()
-      }
+      s.src = BASE + 'scriptscroll.js'
+      s.onload = s.onerror = resolve
       document.body.appendChild(s)
-    }
+    })
+  }
+  if (typeof window.setupScrollBehavior === 'function') window.setupScrollBehavior()
 
-    // Scroll para âncora se existir
-    if (window.location.hash) {
-      const target = document.querySelector(window.location.hash)
-      if (target) {
-        setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 200)
-      }
-    }
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash)
+    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 200)
+  }
 
-    if (
-      typeof loadLanguage === 'function' &&
-      typeof getLanguage === 'function'
-    ) {
-      loadLanguage(getLanguage())
-    }
+  if (typeof loadLanguage === 'function' && typeof getLanguage === 'function') {
+    loadLanguage(getLanguage())
+  }
+  if (window.AOS) AOS.refresh()
 
-    if (typeof callback === 'function') callback()
-  })
+  if (typeof callback === 'function') callback()
 }
