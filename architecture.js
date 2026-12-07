@@ -13,6 +13,7 @@ const PLACEHOLDERS = {
   'stars-placeholder': 'stars/stars.html',
   'google-placeholder': 'google-review/google.html',
   'whatsapp-placeholder': 'whatsapp/whatsapp.html',
+  'whatsapp-float-placeholder': 'whatsapp/whatsapp-float.html',
   'email-placeholder': 'email/email.html',
   'contacts-placeholder': 'dashboards/contacts.html',
   'video-placeholder': 'video/video.html',

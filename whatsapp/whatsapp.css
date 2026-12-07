@@ -1,5 +1,90 @@
 .whatsapp-button {
     font-size: 24px;
-    color: #25D366; 
+    color: #25D366;
     padding-right: 3px;
   }
+
+/* Botão flutuante WhatsApp (canto inferior direito) */
+.whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 28px 12px 14px;
+  background: #0b0b0b;
+  color: #f2f2f2;
+  text-decoration: none;
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.whatsapp:hover,
+.whatsapp:focus-visible {
+  color: #f2f2f2;
+  border-color: var(--cc-accent, #ffd700);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+.whatsapp-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+}
+
+.whatsapp-avatar img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--cc-accent, #ffd700);
+  padding: 2px;
+  background: #0b0b0b;
+}
+
+/* Ponto verde "online" */
+.whatsapp-badge {
+  position: absolute;
+  right: -2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #0b0b0b;
+}
+
+.whatsapp-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.25;
+  font-size: 15px;
+  text-align: center;
+}
+
+.whatsapp-text strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cc-accent, #ffd700);
+}
+
+/* Em telemóvel mostra só a foto */
+@media (max-width: 576px) {
+  .whatsapp {
+    padding: 6px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .whatsapp-text {
+    display: none;
+  }
+}

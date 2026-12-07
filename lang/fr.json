@@ -1,4 +1,8 @@
 {
+	"wa": {
+		"question": "Puis-je vous aider ?",
+		"cta": "Parlez avec André"
+	},
 	"nav": {
 		"cards": "Cartes",
 		"companies": "Cartes Entreprises",
